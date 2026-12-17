@@ -1,0 +1,10 @@
+### auth/register
+
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+    "name": "D7om",
+    "email": "d7om@gmail.com",
+    "password": "d7om123"
+}
