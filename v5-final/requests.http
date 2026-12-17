@@ -1,0 +1,138 @@
+@base = http://localhost:3000
+@token = paste-the-token-here
+@receiverId = paste-the-receiver-id-here
+@messageId = paste-the-message-id-here
+@requestId = paste-the-reveal-request-id-here
+@conversationId = paste-the-conversation-id-here
+
+### auth/register
+
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+    "name": "D7om",
+    "email": "abdoatef947@gmail.com",
+    "password": "ahmed123"
+}
+
+### auth/verify-account
+
+PATCH {{base}}/auth/verify-account
+Content-Type: application/json
+
+{
+    "email": "abdoatef947@gmail.com",
+    "code": "920365"
+}
+
+### auth/login
+
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "abdoatef947@gmail.com",
+    "password": "ahmed123"
+}
+
+### auth/login/verify-2fa
+
+POST {{base}}/auth/login/verify-2fa
+Content-Type: application/json
+
+{
+    "email": "abdoatef947@gmail.com",
+    "code": "920365"
+}
+
+### auth/2fa/enable
+
+POST {{base}}/auth/2fa/enable
+Authorization: Bearer {{token}}
+
+### auth/2fa/confirm
+
+POST {{base}}/auth/2fa/confirm
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "code": "920365"
+}
+
+### auth/2fa disable
+
+DELETE {{base}}/auth/2fa
+Authorization: Bearer {{token}}
+
+### message/send anonymous message
+
+POST {{base}}/message
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "content": "You are doing great, keep going",
+    "receiverId": "{{receiverId}}"
+}
+
+### message/received messages
+
+GET {{base}}/message
+Authorization: Bearer {{token}}
+
+### message/one message
+
+GET {{base}}/message/{{messageId}}
+Authorization: Bearer {{token}}
+
+### reveal/request the sender identity
+
+POST {{base}}/reveal/{{messageId}}
+Authorization: Bearer {{token}}
+
+### reveal/my reveal requests
+
+GET {{base}}/reveal?status=pending
+Authorization: Bearer {{token}}
+
+### reveal/accept
+
+PATCH {{base}}/reveal/{{requestId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "action": "accept"
+}
+
+### reveal/reject
+
+PATCH {{base}}/reveal/{{requestId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "action": "reject"
+}
+
+### conversation/my conversations
+
+GET {{base}}/conversation
+Authorization: Bearer {{token}}
+
+### conversation/one conversation with its messages
+
+GET {{base}}/conversation/{{conversationId}}
+Authorization: Bearer {{token}}
+
+### conversation/send a message
+
+POST {{base}}/conversation/{{conversationId}}/message
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "content": "Thanks for asking, it is me"
+}
